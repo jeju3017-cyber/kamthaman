@@ -943,3 +943,142 @@ select {
     object-fit: contain;
     border-radius: 12px;
 }
+/* نافذة شرح اللعبة */
+.how-to-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.how-to-modal.hidden {
+    display: none;
+}
+
+.how-to-content {
+    width: 100%;
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+    animation: guideAppear 0.3s ease;
+}
+
+.how-to-content h2 {
+    color: #26382e;
+    margin: 0 0 8px;
+    font-size: 25px;
+}
+
+.how-to-content > p {
+    color: #7b887e;
+    margin-bottom: 20px;
+}
+
+.how-to-step {
+    background: #f1f4ef;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 10px 0;
+    color: #344f3d;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.how-to-content h3 {
+    color: #26382e;
+    margin: 22px 0 12px;
+    font-size: 18px;
+}
+
+.how-to-result {
+    padding: 12px;
+    margin: 9px 0;
+    border-radius: 12px;
+    font-weight: bold;
+    text-align: right;
+}
+
+.how-to-result.correct {
+    background: #e4f4e7;
+    color: #287b43;
+    border: 1px solid #a8d5b2;
+}
+
+.how-to-result.lower {
+    background: #e8f0ff;
+    color: #3566a5;
+    border: 1px solid #b5c9ed;
+}
+
+.how-to-result.higher {
+    background: #fff1dc;
+    color: #a66b16;
+    border: 1px solid #edce91;
+}
+
+.how-to-checkbox {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 20px 0;
+    color: #68766b;
+    font-size: 14px;
+}
+
+.how-to-checkbox input {
+    width: 17px;
+    height: 17px;
+    accent-color: #345b40;
+}
+
+#start-playing {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 30px;
+    background: #345b40;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#start-playing:hover {
+    background: #263f2e;
+}
+
+@keyframes guideAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .how-to-content {
+        padding: 20px 16px;
+    }
+
+    .how-to-content h2 {
+        font-size: 22px;
+    }
+
+    .how-to-step,
+    .how-to-result {
+        font-size: 14px;
+    }
+}
