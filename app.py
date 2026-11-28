@@ -444,8 +444,17 @@ def check_guess():
     data = request.get_json()
     guess = data.get("guess") if data else None
 
-    if type(guess) is not int or guess <= 0:
+    try:
+    guess = float(guess)
+except (TypeError, ValueError):
+    return jsonify({
+        "error": "أدخل سعرًا صحيحًا"
+    }), 400
 
+if not guess > 0 or not guess * 2 == round(guess * 2):
+    return jsonify({
+        "error": "أدخل سعرًا صحيحًا بنصف ريال"
+    }), 400
         return jsonify({
             "error": "أدخل سعرًا صحيحًا"
         }), 400
