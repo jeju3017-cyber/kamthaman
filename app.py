@@ -262,7 +262,9 @@ def home():
         challenge_date=challenge["challenge_date"]
     )
 
-
+@app.route("/about")
+def about():
+    return render_template("about.html")
 # حفظ نتيجة اللاعب
 def save_player_result(player_id, challenge_date, attempts, won):
 
