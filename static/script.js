@@ -66,10 +66,10 @@ form.addEventListener("submit", async function(event) {
 
     const guess = Number(input.value);
 
-    if (!Number.isInteger(guess) || guess <= 0) {
-        message.textContent = "أدخل سعرًا صحيحًا.";
-        return;
-    }
+    if (!Number.isFinite(guess) || guess <= 0 || !Number.isInteger(guess * 2)) {
+    message.textContent = "أدخل سعرًا صحيحًا بنصف ريال.";
+    return;
+}
 
     button.disabled = true;
     message.textContent = "جاري التحقق...";
