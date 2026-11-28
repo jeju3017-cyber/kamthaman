@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تواصل معنا - «كم سعره؟»</title>
+    <meta name="description" content="تواصل مع فريق لعبة «كم سعره؟» للاستفسارات والاقتراحات والإبلاغ عن المشكلات.">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .contact-container {
+            width: calc(100% - 30px);
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 8px 30px #26382e18;
+            text-align: right;
+            line-height: 2;
+        }
+
+        .contact-hero {
+            background: linear-gradient(135deg, #172d21, #52775a);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .contact-hero h1 {
+            color: white;
+            margin: 0;
+        }
+
+        .contact-hero p {
+            color: #e1ebe0;
+            margin-bottom: 0;
+        }
+
+        .contact-container h2 {
+            color: #345b40;
+            margin-top: 25px;
+        }
+
+        .contact-container p {
+            color: #586b5c;
+            font-size: 16px;
+        }
+
+        .contact-home {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 28px;
+            background: #345b40;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 520px) {
+            .contact-container {
+                margin: 12px auto;
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="contact-container">
+
+    <div class="contact-hero">
+        <h1>تواصل معنا</h1>
+        <p>يسعدنا سماع آرائكم واقتراحاتكم!</p>
+    </div>
+
+    <section>
+        <h2>نحن نهتم برأيك</h2>
+        <p>
+            نسعى دائمًا إلى تطوير تجربة لعبة «كم سعره؟».
+            إذا كان لديك اقتراح أو لاحظت مشكلة أثناء اللعب،
+            نرحب بملاحظاتك.
+        </p>
+    </section>
+
+    <section>
+        <h2>ما الذي يمكنك التواصل بشأنه؟</h2>
+        <p>يمكنك التواصل معنا بخصوص:</p>
+        <ul>
+            <li>الإبلاغ عن مشكلة تقنية في اللعبة.</li>
+            <li>اقتراح منتجات أو أفكار جديدة.</li>
+            <li>الإبلاغ عن معلومات أو أسعار غير صحيحة.</li>
+            <li>الاستفسارات العامة والتعاون والرعاية.</li>
+        </ul>
+    </section>
+
+ <section>
+    <h2>البريد الإلكتروني</h2>
+    <p>
+        للاستفسارات والاقتراحات والإبلاغ عن المشكلات،
+        يمكنك مراسلتنا عبر البريد الإلكتروني:
+    </p>
+
+    <p style="text-align: center; direction: ltr;">
+        <a href="mailto:kmthe.contact@gmail.com">
+            kmthe.contact@gmail.com
+        </a>
+    </p>
+</section>
+
+    <div style="text-align:center">
+        <a href="/" class="contact-home">العودة إلى اللعبة</a>
+    </div>
+
+</main>
+
+</body>
+</html>
