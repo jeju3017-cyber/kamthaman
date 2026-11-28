@@ -271,6 +271,9 @@ def contact():
 @app.route("/privacy")
 def privacy():
     return render_template("privacy.html")
+@app.route("/faq")
+def faq():
+    return render_template("faq.html")
 # حفظ نتيجة اللاعب
 def save_player_result(player_id, challenge_date, attempts, won):
 
