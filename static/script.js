@@ -258,3 +258,21 @@ statsModal.addEventListener("click", function(event) {
         statsModal.classList.add("hidden");
     }
 });
+// تشغيل نافذة شرح اللعبة
+const howToModal = document.getElementById("how-to-modal");
+const startPlaying = document.getElementById("start-playing");
+const dontShowGuide = document.getElementById("dont-show-guide");
+
+const guideSeen = localStorage.getItem("howToGuideDisabled");
+
+if (guideSeen !== "true") {
+    howToModal.classList.remove("hidden");
+}
+
+startPlaying.addEventListener("click", function () {
+    if (dontShowGuide.checked) {
+        localStorage.setItem("howToGuideDisabled", "true");
+    }
+
+    howToModal.classList.add("hidden");
+});
