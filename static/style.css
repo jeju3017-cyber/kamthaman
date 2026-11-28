@@ -1112,3 +1112,59 @@ header .header-actions .stats-link {
     color: #26382e;
     text-decoration: underline;
 }
+/* إشعار الخصوصية */
+.cookie-notice {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 30px);
+    max-width: 600px;
+    background: #ffffff;
+    padding: 18px 22px;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px #00000025;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    z-index: 9999;
+}
+
+.cookie-notice p {
+    margin: 0;
+    color: #345b40;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.cookie-notice a {
+    color: #2d6a4f;
+    font-weight: bold;
+}
+
+.cookie-notice button {
+    border: none;
+    background: #345b40;
+    color: white;
+    padding: 10px 22px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.cookie-notice button:hover {
+    background: #26382e;
+}
+
+.cookie-notice.hidden {
+    display: none;
+}
+
+@media (max-width: 520px) {
+    .cookie-notice {
+        flex-direction: column;
+        text-align: center;
+    }
+}
