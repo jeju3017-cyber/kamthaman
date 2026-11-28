@@ -276,3 +276,9 @@ startPlaying.addEventListener("click", function () {
 
     howToModal.classList.add("hidden");
 });
+// فتح شرح اللعبة عند الضغط على الزر
+const openHowTo = document.getElementById("open-how-to");
+
+openHowTo.addEventListener("click", function () {
+    howToModal.classList.remove("hidden");
+});
