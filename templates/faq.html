@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأسئلة الشائعة - «كم سعره؟»</title>
+    <meta name="description" content="إجابات عن الأسئلة الشائعة حول لعبة «كم سعره؟».">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .faq-container {
+            width: calc(100% - 30px);
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 8px 30px #26382e18;
+            line-height: 2;
+        }
+
+        .faq-hero {
+            background: linear-gradient(135deg, #172d21, #52775a);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .faq-hero h1 {
+            color: white;
+            margin: 0;
+        }
+
+        .faq-hero p {
+            color: #e1ebe0;
+            margin-bottom: 0;
+        }
+
+        .faq-item {
+            padding: 18px 0;
+            border-bottom: 1px solid #e5ece5;
+        }
+
+        .faq-item h2 {
+            color: #345b40;
+            font-size: 19px;
+            margin: 0 0 8px;
+        }
+
+        .faq-item p {
+            color: #586b5c;
+            margin: 0;
+        }
+
+        .faq-home {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 28px;
+            background: #345b40;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 520px) {
+            .faq-container {
+                margin: 12px auto;
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="faq-container">
+
+    <div class="faq-hero">
+        <h1>الأسئلة الشائعة</h1>
+        <p>كل ما تحتاج معرفته عن لعبة «كم سعره؟»</p>
+    </div>
+
+    <section class="faq-item">
+        <h2>ما هي لعبة «كم سعره؟»؟</h2>
+        <p>هي لعبة تخمين أسعار المنتجات، تختبر فيها معرفتك بأسعار المنتجات المتوفرة في الأسواق السعودية.</p>
+    </section>
+
+    <section class="faq-item">
+        <h2>كيف ألعب؟</h2>
+        <p>شاهد صورة المنتج، ثم أدخل السعر الذي تتوقعه بالريال السعودي وحاول الوصول إلى السعر الصحيح.</p>
+    </section>
+
+    <section class="faq-item">
+        <h2>كم عدد المحاولات المتاحة؟</h2>
+        <p>لديك 6 محاولات لتخمين سعر المنتج.</p>
+    </section>
+
+    <section class="faq-item">
+        <h2>ماذا تعني الأسهم والألوان؟</h2>
+        <p>الأخضر يعني أن تخمينك صحيح، والأزرق يعني أن السعر أقل من تخمينك، والبرتقالي يعني أن السعر أعلى من تخمينك.</p>
+    </section>
+
+    <section class="faq-item">
+        <h2>هل اللعبة مجانية؟</h2>
+        <p>نعم، يمكنك لعب «كم سعره؟» مجانًا.</p>
+    </section>
+
+    <section class="faq-item">
+        <h2>هل الأسعار ثابتة؟</h2>
+        <p>الأسعار المعروضة في اللعبة لأغراض التحدي، وقد تختلف عن الأسعار الفعلية في المتاجر وتتغير بمرور الوقت.</p>
+    </section>
+
+    <section class="faq-item">
+        <h2>كيف أتواصل مع فريق اللعبة؟</h2>
+        <p>يمكنك زيارة صفحة تواصل معنا وإرسال استفساراتك واقتراحاتك عبر البريد الإلكتروني.</p>
+    </section>
+
+    <div style="text-align:center">
+        <a href="/" class="faq-home">العودة إلى اللعبة</a>
+    </div>
+
+</main>
+
+</body>
+</html>
