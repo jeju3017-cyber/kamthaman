@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>اختبار صور المنظفات</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Tahoma, Arial, sans-serif;
+            background: #f1f4ef;
+            color: #26382e;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 22px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            padding: 18px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+        }
+
+        .product-card h3 {
+            font-size: 17px;
+            margin: 12px 0 6px;
+        }
+
+        .brand {
+            color: #66806b;
+            font-size: 14px;
+        }
+
+        .error {
+            color: #c62828;
+            font-weight: bold;
+        }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 15px;
+            }
+
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .product-card {
+                padding: 10px;
+            }
+
+            .product-card img {
+                height: 145px;
+            }
+
+            .product-card h3 {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>معرض صور منتجات المنظفات</h1>
+
+    <div class="products">
+
+        {% for product in products %}
+
+        <div class="product-card">
+
+            <img
+                src="{{ product.image_url }}"
+                alt="{{ product.name }}"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            >
+
+            <p class="error" style="display:none;">
+                تعذر تحميل الصورة
+            </p>
+
+            <h3>{{ product.name }}</h3>
+
+            <p class="brand">{{ product.brand }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+</html>

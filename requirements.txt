@@ -1,0 +1,5 @@
+flask
+tzdata
+gunicorn
+psycopg[binary]
+dj-database-url

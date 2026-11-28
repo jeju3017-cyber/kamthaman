@@ -1,0 +1,945 @@
+
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    
+font-family: Tahoma, Arial, sans-serif;
+
+    background: #f1f4ef;
+    color: #26382e;
+    text-align: center;
+}
+
+
+header {
+    background: linear-gradient(135deg, #172d21 0%, #345b40 55%, #52775a 100%);
+    color: white;
+    padding: 45px 20px 35px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+header h1 {
+    margin: 0 0 12px;
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-shadow: 0 3px 10px #00000030;
+}
+
+header p {
+    margin: 0;
+    color: #dce8dc;
+    font-size: 16px;
+    letter-spacing: 0.3px;
+}
+
+header .stats-link {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 11px 26px;
+    background: #ffffff;
+    color: #2d6a4f;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    box-shadow: 0 4px 12px #00000020;
+    transition: 0.25s ease;
+}
+
+header .stats-link:hover {
+    background: #e8f5e9;
+    transform: translateY(-3px);
+}
+
+
+
+.game-container {
+    background: white;
+    width: calc(100% - 60px);
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 8px 30px #26382e18;
+}
+
+.challenge {
+    margin-bottom: 25px;
+}
+
+.challenge span {
+    display: inline-block;
+    background: #e8f1e7;
+    color: #42664c;
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.challenge h2 {
+    font-size: 29px;
+    margin-top: 18px;
+}
+
+
+.product {
+    margin: 28px 0;
+    padding: 32px 20px;
+    background: linear-gradient(145deg, #f7faf5, #e9f1e6);
+    border: 1px solid #dce8d9;
+    border-radius: 22px;
+    box-shadow: 0 8px 20px rgba(38, 56, 46, 0.07);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(38, 56, 46, 0.12);
+}
+
+.product-image {
+    font-size: 120px;
+    margin: 5px 0 18px;
+    filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.12));
+}
+
+.product h2 {
+    margin: 0 0 10px;
+    color: #26382e;
+    font-size: 30px;
+}
+
+.product p {
+    color: #718273;
+    font-size: 15px;
+    margin: 0;
+}
+
+.game-info {
+    font-size: 14px;
+    color: #788579;
+    line-height: 1.8;
+}
+
+#guess-form {
+    margin-top: 20px;
+}
+
+
+#guess-input {
+    display: block;
+    width: 100%;
+    height: 68px;
+    padding: 14px 18px;
+    border: 2px solid #dce5da;
+    border-radius: 14px;
+    background: #f8faf7;
+    color: #26382e;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    margin: 12px 0;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+#guess-input:focus {
+    border-color: #42664c;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px #42664c20;
+}
+
+#guess-input:disabled {
+    background: #eeeeee;
+    cursor: not-allowed;
+}
+
+
+
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #344f3d;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #26382e;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    background: #999;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#message {
+    margin: 20px 0;
+    font-weight: bold;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+.attempts {
+    margin-top: 35px;
+    padding-top: 22px;
+    border-top: 1px solid #e8eee5;
+}
+
+.attempts h3 {
+    color: #26382e;
+    font-size: 19px;
+    margin: 0 0 18px;
+}
+
+#history {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.attempt {
+    background: #f5f8f3;
+    border: 1px solid #e3ebdf;
+    border-right: 4px solid #52775a;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 0;
+    text-align: right;
+    font-size: 14px;
+    animation: attempt-appear 0.25s ease;
+}
+
+@keyframes attempt-appear {
+    from {
+        opacity: 0;
+        transform: translateX(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+footer {
+    color: #899289;
+    padding: 20px;
+    font-size: 13px;
+}
+
+/* نافذة الإحصائيات */
+
+/* خلفية نافذة الإحصائيات */
+.stats-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 35, 25, 0.72);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+/* إخفاء النافذة */
+.stats-modal.hidden {
+    display: none;
+}
+
+/* صندوق الإحصائيات */
+.stats-modal-content {
+    position: relative;
+    background: linear-gradient(145deg, #ffffff, #f1f6ef);
+    width: 100%;
+    max-width: 460px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 45px 25px 28px;
+    border: 1px solid #dce8d9;
+    border-radius: 26px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+    animation: stats-appear 0.35s ease;
+}
+
+/* حركة ظهور النافذة */
+@keyframes stats-appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* زر الإغلاق */
+.close-stats {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: #e8f0e5;
+    color: #345b40;
+    border: 1px solid #d5e3d1;
+    border-radius: 50%;
+    font-size: 27px;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.close-stats:hover {
+    background: #345b40;
+    color: white;
+    transform: rotate(90deg);
+}
+
+
+
+
+
+   header h1 {
+    margin: 0 0 12px;
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+
+
+
+
+
+.attempts-progress {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 9px;
+    margin: 20px 0 12px;
+    direction: ltr;
+}
+
+
+
+#attempt-counter {
+    font-size: 13px;
+    color: #718273;
+    margin-top: 8px;
+}
+.attempt-box {
+    height: 12px;
+    background: #879d82;
+    border-radius: 20px;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.attempt-box.used {
+    background: #d9534f;
+    transform: scaleY(1.2);
+}
+
+.attempt-box.won {
+    background: #e3b341;
+}
+
+.attempt-box.lost {
+    background: #d9534f;
+}
+
+/* المحاولات المستخدمة */
+.attempts-progress .attempt-box.used {
+    background-color: #d9534f !important;
+    border-color: #c0392b;
+}
+
+/* المحاولة التي حققت الفوز */
+.attempts-progress .attempt-box.won {
+    background-color: #e3b341 !important;
+    border-color: #c99a27;
+}
+
+/* المحاولات عند الخسارة */
+.attempts-progress .attempt-box.lost {
+    background-color: #d9534f !important;
+    border-color: #c0392b;
+}
+
+/* أحجام النصوص داخل اللعبة */
+
+.challenge span {
+    font-size: 16px;
+    padding: 12px 22px;
+}
+
+.product p {
+    font-size: 18px;
+}
+
+.game-info {
+    font-size: 17px;
+    line-height: 2;
+}
+
+#guess-form button {
+    font-size: 21px;
+    padding: 18px;
+}
+
+#message {
+    font-size: 20px;
+}
+
+.attempts h3 {
+    font-size: 23px;
+}
+
+.attempt {
+    font-size: 17px;
+    padding: 17px;
+}
+
+#attempt-counter {
+    font-size: 16px;
+}
+
+
+
+.product p {
+    font-size: 18px;
+}
+
+.game-info {
+    font-size: 17px;
+    line-height: 2;
+}
+
+
+#guess-form button {
+    font-size: 21px;
+    padding: 18px;
+}
+
+#message {
+    font-size: 20px;
+}
+
+.attempts h3 {
+    font-size: 23px;
+}
+
+.attempt {
+    font-size: 17px;
+    padding: 17px;
+}
+
+#attempt-counter {
+    font-size: 16px;
+}
+
+/* زر الإحصائيات */
+header .stats-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: 150px;
+    margin-top: 22px;
+    padding: 10px 30px;
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 30px;
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 0;
+    line-height: 1.8;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+header .stats-link:hover {
+    background: white;
+    color: #2d6a4f;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+/* توحيد خط نافذة الإحصائيات */
+.stats-modal,
+.stats-modal-content,
+.stats-modal-content h2,
+.stats-modal-content p,
+.stats-grid,
+.stat-card,
+.stat-card span,
+.stat-card strong,
+.stat-card small,
+.close-stats {
+    font-family: Tahoma, Arial, sans-serif;
+}
+
+.stats-modal-content h2 {
+    font-weight: 900;
+}
+
+.stat-card strong {
+    font-weight: 900;
+}
+
+.stat-card small {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* تحسين بطاقات الإحصائيات */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 25px 0;
+}
+
+.stat-card {
+    background: linear-gradient(145deg, #f7faf5, #e9f1e6);
+    border: 1px solid #dce8d9;
+    border-radius: 18px;
+    padding: 22px 14px;
+    box-shadow: 0 5px 15px rgba(38, 56, 46, 0.07);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 20px rgba(38, 56, 46, 0.12);
+}
+
+.stat-card span {
+    display: block;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.stat-card strong {
+    display: block;
+    color: #345b40;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.stat-card small {
+    display: block;
+    color: #718273;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.stat-card.best-streak {
+    background: linear-gradient(145deg, #fff9e9, #f8edce);
+    border-color: #ead9a7;
+}
+
+.stat-card.best-streak strong {
+    color: #a77b20;
+}
+/* تصميم الجوال */
+@media (max-width: 520px) {
+
+    header {
+        padding: 20px 12px;
+    }
+
+    header h1 {
+        font-size: 28px;
+        margin-bottom: 8px;
+    }
+
+    header .stats-link {
+        min-width: 120px;
+        margin-top: 12px;
+        padding: 7px 20px;
+        font-size: 16px;
+    }
+
+    .game-container {
+        width: calc(100% - 20px);
+        margin: 12px auto;
+        padding: 16px 12px;
+    }
+
+    .challenge h2 {
+        font-size: 20px;
+        margin-top: 10px;
+    }
+
+    .challenge span {
+        font-size: 13px;
+        padding: 8px 14px;
+    }
+
+    .product-image {
+        font-size: 65px;
+        margin: 5px 0 10px;
+    }
+
+    .product h2 {
+        font-size: 21px;
+    }
+
+    .product p {
+        font-size: 15px;
+    }
+
+    .game-info {
+        font-size: 14px;
+    }
+
+    #guess-input {
+        height: 55px;
+        font-size: 18px;
+    }
+
+    #guess-form button {
+        padding: 12px;
+        font-size: 17px;
+    }
+
+    #message {
+        font-size: 16px;
+    }
+
+    .attempts h3 {
+        font-size: 19px;
+    }
+
+    .attempt {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .attempts-progress {
+        gap: 5px;
+    }
+
+    /* نافذة الإحصائيات */
+    .stats-modal {
+        padding: 10px;
+        align-items: center;
+        overflow-y: auto;
+    }
+
+    .stats-modal-content {
+        width: 100%;
+        max-width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+        box-sizing: border-box;
+        padding: 48px 12px 18px;
+    }
+
+    .close-stats {
+        top: 8px;
+        right: 8px;
+        font-size: 25px;
+    }
+
+    .stats-grid {
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 12px 5px;
+    }
+
+    .stat-card strong {
+        font-size: 22px;
+    }
+
+    .stat-card small {
+        font-size: 11px;
+    }
+}
+/* تحسين عرض النتيجة والمحاولات على الجوال */
+@media (max-width: 520px) {
+
+    #message {
+        margin: 8px 0;
+        padding: 8px;
+        min-height: 0;
+        line-height: 1.5;
+        font-size: 15px;
+    }
+
+    .attempts {
+        margin-top: 10px;
+    }
+
+    .attempts h3 {
+        margin: 8px 0;
+        font-size: 18px;
+    }
+
+    #history {
+        margin-top: 5px;
+    }
+
+    .attempt {
+        padding: 9px 10px;
+        margin: 6px 0;
+        font-size: 13px;
+        line-height: 1.4;
+    }
+}
+@media (max-width: 520px) {
+
+    /* تقليل المساحة العامة */
+    .game-container {
+        padding: 12px 10px;
+        margin: 8px auto;
+    }
+
+    /* تقليل المسافة حول التحدي */
+    .challenge {
+        margin-bottom: 10px;
+    }
+
+    /* بطاقة المنتج */
+    .product {
+        margin: 10px 0;
+        padding: 14px 10px;
+        border-radius: 16px;
+    }
+
+    .product-image {
+        font-size: 55px;
+        margin: 2px 0 6px;
+    }
+
+    .product h2 {
+        font-size: 19px;
+        margin-bottom: 5px;
+    }
+
+    .product p {
+        font-size: 13px;
+        margin: 5px 0;
+    }
+
+    /* شريط المحاولات */
+    .attempts-progress {
+        gap: 5px;
+        margin: 10px 0 6px;
+    }
+
+    .attempt-box {
+        height: 8px;
+    }
+
+    /* سجل التخمينات */
+    .attempts {
+        margin-top: 12px;
+        padding-top: 10px;
+    }
+
+    .attempts h3 {
+        margin: 5px 0;
+    }
+
+    #history {
+        gap: 5px;
+    }
+
+    .attempt {
+        padding: 8px;
+        margin: 2px 0;
+        font-size: 13px;
+    }
+}@media (max-width: 520px) {
+
+    header {
+        padding: 12px 10px;
+    }
+
+    header h1 {
+        font-size: 23px;
+        margin-bottom: 5px;
+    }
+
+    header .stats-link {
+        margin-top: 5px;
+        padding: 5px 15px;
+        font-size: 13px;
+    }
+
+    .game-container {
+        margin: 5px auto;
+        padding: 8px;
+    }
+
+    .challenge h2 {
+        font-size: 17px;
+        margin: 5px 0;
+    }
+
+    .product {
+        margin: 5px 0;
+        padding: 8px;
+    }
+
+    .product-image {
+        font-size: 42px;
+        margin: 0;
+    }
+
+    .product h2 {
+        font-size: 16px;
+        margin: 3px 0;
+    }
+
+    .product p {
+        font-size: 12px;
+        margin: 3px 0;
+    }
+
+    .game-info {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    #guess-input {
+        height: 42px;
+        font-size: 16px;
+        margin: 5px 0;
+    }
+
+    #guess-form button {
+        padding: 9px;
+        font-size: 14px;
+    }
+
+    #message {
+        font-size: 13px;
+        margin: 4px 0;
+        padding: 4px;
+    }
+
+    .attempts {
+        margin-top: 5px;
+        padding-top: 5px;
+    }
+
+    .attempts h3 {
+        font-size: 16px;
+        margin: 4px 0;
+    }
+
+    .attempts-progress {
+        margin: 5px 0;
+    }
+
+    .attempt-box {
+        height: 6px;
+    }
+
+    .attempt {
+        padding: 5px 8px;
+        font-size: 12px;
+        margin: 2px 0;
+    }
+}
+/* تصميم سجل التخمينات */
+.attempt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 15px;
+    margin: 6px 0;
+    background: #f1f5ef;
+    border: 1px solid #dce8d9;
+    border-radius: 12px;
+    color: #26382e;
+    font-size: 15px;
+    font-weight: bold;
+    transition: transform 0.2s ease;
+}
+
+.attempt:first-child {
+    border-color: #8eaa8a;
+    background: #e8f1e5;
+}
+
+@media (max-width: 520px) {
+    .attempt {
+        padding: 7px 10px;
+        font-size: 12px;
+        border-radius: 9px;
+    }
+}
+/* ألوان نتائج التخمين */
+.attempt.higher {
+    background: #fff3e0;
+    border: 1px solid #f0c078;
+    color: #a65d00;
+}
+
+.attempt.lower {
+    background: #e8f0ff;
+    border: 1px solid #a9c5f0;
+    color: #285a9e;
+}
+
+.attempt.correct {
+    background: #e4f5e8;
+    border: 1px solid #91c99c;
+    color: #24733a;
+}
+/* Product image styling */
+
+.product-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: clamp(120px, 22vw, 220px);
+}
+
+.product-image img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+}

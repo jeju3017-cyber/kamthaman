@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كم سعره؟</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+    <h1>كم سعره؟</h1>
+    <p>تحدي الأسعار اليومي السعودي</p>
+
+    <button type="button" id="open-stats" class="stats-link">
+    نتائجي
+</button>
+</header>
+
+    
+<main class="game-container">
+
+    <div class="challenge">
+        <span>تحدي اليوم | {{ challenge_date }}</span>
+        <h2>كم سعر هذا المنتج؟</h2>
+    </div>
+
+    <div class="product">
+
+        <div class="product-image">
+            {% if product.image_url %}
+                <img
+                    src="{{ product.image_url }}"
+                    alt="{{ product.name }}"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                >
+                <span style="display:none;">🛒</span>
+            {% else %}
+                <span>🛒</span>
+            {% endif %}
+        </div>
+
+        <h2>{{ product.name }}</h2>
+        <p>{{ product.category }}</p>
+
+    </div>
+</main>
+
+        
+<div class="game-info">
+    <p>لديك 6 محاولات لتخمين السعر</p>
+    <p>جميع الأسعار بالريال السعودي</p>
+
+    <div class="attempts-progress">
+        <div class="attempt-box"></div>
+        <div class="attempt-box"></div>
+        <div class="attempt-box"></div>
+        <div class="attempt-box"></div>
+        <div class="attempt-box"></div>
+        <div class="attempt-box"></div>
+    </div>
+
+    <p id="attempt-counter">المحاولات المستخدمة: 0 / 6</p>
+</div>
+
+
+        <form id="guess-form">
+            <input
+                type="number"
+                id="guess-input"
+                placeholder="اكتب السعر بالريال"
+                min="1"
+                step="1"
+                required
+            >
+            <button type="submit">خمّن السعر</button>
+        </form>
+
+        <div id="message" aria-live="polite"></div>
+
+        <div class="attempts">
+            <h3>محاولاتك</h3>
+            <div id="history" data-challenge-date="{{ challenge_date }}"></div>
+        </div>
+
+      
+<!-- نافذة الإحصائيات -->
+<div id="stats-modal" class="stats-modal hidden">
+    <div class="stats-modal-content">
+
+        <button id="close-stats" class="close-stats" aria-label="إغلاق">
+            ×
+        </button>
+
+        <h2 id="stats-title">إحصائياتك</h2>
+        <p id="stats-message"></p>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <span>🎮</span>
+                <strong id="stats-games">0</strong>
+                <small>الألعاب المكتملة</small>
+            </div>
+
+            <div class="stat-card">
+                <span>🏆</span>
+                <strong id="stats-wins">0</strong>
+                <small>مرات الفوز</small>
+            </div>
+
+            <div class="stat-card">
+                <span>📊</span>
+                <strong id="stats-rate">0%</strong>
+                <small>نسبة الفوز</small>
+            </div>
+
+            <div class="stat-card">
+                <span>🔥</span>
+                <strong id="stats-streak">0</strong>
+                <small>سلسلة الفوز الحالية</small>
+            </div>
+
+            <div class="stat-card best-streak">
+                <span>⭐</span>
+                <strong id="stats-best">0</strong>
+                <small>أفضل سلسلة فوز</small>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+    </main>
+
+    <footer>
+        <p>كم سعره؟ © 2026</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
