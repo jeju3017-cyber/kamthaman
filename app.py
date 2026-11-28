@@ -530,3 +530,24 @@ if __name__ == "__main__":
         port=int(os.environ.get("PORT", 5000)),
         debug=os.environ.get("FLASK_DEBUG") == "1"
     )
+@app.route("/sitemap.xml")
+def sitemap():
+    base_url = request.url_root.rstrip("/")
+
+    pages = [
+        "",
+        "/about",
+        "/privacy",
+        "/contact",
+        "/faq"
+    ]
+
+    xml = '<?xml version="1.0" encoding="UTF-8"?>'
+    xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+
+    for page in pages:
+        xml += f"<url><loc>{base_url}{page}</loc></url>"
+
+    xml += "</urlset>"
+
+    return xml, 200, {"Content-Type": "application/xml; charset=utf-8"}
