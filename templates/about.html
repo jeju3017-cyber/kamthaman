@@ -5,43 +5,130 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>عن لعبة كم سعره؟</title>
-    <meta name="description" content="تعرف على لعبة كم سعره؟ لعبة تخمين أسعار المنتجات في السوق السعودي واختبر معرفتك بالأسعار.">
+    <meta name="description" content="تعرف على لعبة كم سعره؟ واختبر معرفتك بأسعار المنتجات في السوق السعودي.">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .about-container {
+            width: calc(100% - 30px);
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 8px 30px #26382e18;
+            text-align: right;
+            line-height: 2;
+        }
+
+        .about-container h2 {
+            color: #345b40;
+            margin-top: 25px;
+        }
+
+        .about-container p,
+        .about-container li {
+            color: #586b5c;
+            font-size: 17px;
+        }
+
+        .about-hero {
+            background: linear-gradient(135deg, #172d21, #52775a);
+            color: white;
+            padding: 35px 20px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .about-hero h1 {
+            margin: 0 0 10px;
+            font-size: 36px;
+        }
+
+        .about-hero p {
+            color: #e1ebe0;
+            margin: 0;
+        }
+
+        .about-home {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 28px;
+            background: #345b40;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+
+        .about-home:hover {
+            background: #172d21;
+        }
+
+        @media (max-width: 520px) {
+            .about-container {
+                margin: 12px auto;
+                padding: 16px;
+            }
+
+            .about-hero h1 {
+                font-size: 26px;
+            }
+
+            .about-container p,
+            .about-container li {
+                font-size: 15px;
+            }
+        }
+    </style>
 </head>
 <body>
 
-    <main class="container">
-        <h1>عن لعبة كم سعره؟</h1>
+    <main class="about-container">
+
+        <div class="about-hero">
+            <h1>كم سعره؟</h1>
+            <p>اختبر معرفتك بأسعار المنتجات في السوق السعودي!</p>
+        </div>
 
         <section>
             <h2>ما هي لعبة كم سعره؟</h2>
             <p>
                 كم سعره؟ هي لعبة تفاعلية تختبر معرفتك بأسعار المنتجات
-                في السوق السعودي. اعرض المنتج، وحاول تخمين سعره
-                الحقيقي بأقل عدد ممكن من المحاولات.
+                في السوق السعودي. شاهد المنتج وحاول تخمين سعره الحقيقي
+                باستخدام ست محاولات كحد أقصى.
             </p>
         </section>
 
         <section>
-            <h2>هدف اللعبة</h2>
+            <h2>هدفنا</h2>
             <p>
-                نهدف إلى تقديم تجربة ممتعة تجمع بين الترفيه
-                والمعرفة، وتساعد اللاعبين على اختبار معرفتهم
-                بأسعار المنتجات اليومية.
+                نهدف إلى تقديم تجربة تجمع بين الترفيه والمعرفة،
+                وتمنح اللاعبين فرصة لاختبار معرفتهم بأسعار المنتجات
+                اليومية بطريقة ممتعة وبسيطة.
             </p>
         </section>
 
         <section>
             <h2>ماذا تقدم اللعبة؟</h2>
             <ul>
-                <li>تحديات جديدة لتخمين أسعار المنتجات.</li>
-                <li>ست محاولات لتخمين السعر الصحيح.</li>
+                <li>تحديات لتخمين أسعار المنتجات.</li>
+                <li>ست محاولات للوصول إلى السعر الصحيح.</li>
                 <li>منتجات متنوعة من فئات مختلفة.</li>
-                <li>تجربة لعب بسيطة وممتعة.</li>
+                <li>إحصائيات لمتابعة أداء اللاعب.</li>
             </ul>
         </section>
 
-        <a href="/">العودة إلى اللعبة</a>
+        <section>
+            <h2>ابدأ التحدي!</h2>
+            <p>
+                هل تعرف أسعار المنتجات؟ جرّب حظك واختبر معلوماتك!
+            </p>
+        </section>
+
+        <div style="text-align:center">
+            <a href="/" class="about-home">العودة إلى اللعبة</a>
+        </div>
+
     </main>
 
 </body>
