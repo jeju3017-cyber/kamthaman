@@ -435,8 +435,8 @@ def check_guess():
         }), 404
 
     # التأكد أن اللاعب فتح تحدي اليوم
+    
     if session.get("challenge_date") != challenge["challenge_date"]:
-
         return jsonify({
             "error": "بدأ تحدٍ جديد! حدّث الصفحة."
         }), 409
@@ -445,18 +445,15 @@ def check_guess():
     guess = data.get("guess") if data else None
 
     try:
-    guess = float(guess)
-except (TypeError, ValueError):
-    return jsonify({
-        "error": "أدخل سعرًا صحيحًا"
-    }), 400
-
-if not guess > 0 or not guess * 2 == round(guess * 2):
-    return jsonify({
-        "error": "أدخل سعرًا صحيحًا بنصف ريال"
-    }), 400
+        guess = float(guess)
+    except (TypeError, ValueError):
         return jsonify({
             "error": "أدخل سعرًا صحيحًا"
+        }), 400
+
+    if not guess > 0 or not guess * 2 == round(guess * 2):
+        return jsonify({
+            "error": "أدخل سعرًا صحيحًا بنصف ريال"
         }), 400
 
     if session.get("finished", False):
@@ -469,8 +466,9 @@ if not guess > 0 or not guess * 2 == round(guess * 2):
             "error": "انتهت المحاولات"
         }), 403
 
+
     # السعر يأتي من قاعدة البيانات
-    correct_price = challenge["price_sar"]
+    correct_price = float(challenge["price_sar"])
 
     session["attempts"] += 1
 
