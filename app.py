@@ -551,3 +551,6 @@ def sitemap():
     xml += "</urlset>"
 
     return xml, 200, {"Content-Type": "application/xml; charset=utf-8"}
+@app.route("/robots.txt")
+def robots():
+    return app.send_static_file("robots.txt")
