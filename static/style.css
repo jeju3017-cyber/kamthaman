@@ -1095,8 +1095,14 @@ select {
     cursor: pointer;
     transition: 0.2s;
 }
+header .header-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
 
-#open-how-to:hover {
-    background: #d5e4ff;
-    transform: translateY(-2px);
+header .header-actions .stats-link {
+    margin-top: 22px;
 }
