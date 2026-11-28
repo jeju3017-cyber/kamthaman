@@ -1093,3 +1093,22 @@ header .header-actions {
 header .header-actions .stats-link {
     margin-top: 22px;
 }
+.footer-links {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.footer-links a {
+    color: #52775a;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #26382e;
+    text-decoration: underline;
+}
