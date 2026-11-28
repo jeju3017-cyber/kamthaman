@@ -282,3 +282,19 @@ const openHowTo = document.getElementById("open-how-to");
 openHowTo.addEventListener("click", function () {
     howToModal.classList.remove("hidden");
 });
+// إشعار الخصوصية
+const cookieNotice = document.getElementById("cookie-notice");
+const acceptCookies = document.getElementById("accept-cookies");
+
+const cookiesAccepted = localStorage.getItem("cookiesAccepted");
+
+if (cookiesAccepted === "true") {
+    cookieNotice.classList.add("hidden");
+} else {
+    cookieNotice.classList.remove("hidden");
+}
+
+acceptCookies.addEventListener("click", function () {
+    localStorage.setItem("cookiesAccepted", "true");
+    cookieNotice.classList.add("hidden");
+});
