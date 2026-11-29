@@ -85,6 +85,7 @@ def get_player_id():
 
         finally:
             connection.close()
+    session.permanent = True
 
     return player_id
 
