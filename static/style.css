@@ -1168,3 +1168,9 @@ header .header-actions .stats-link {
         text-align: center;
     }
 }
+.correct-price {
+    font-size: 30px;
+    font-weight: bold;
+    color: #345b40;
+    margin-bottom: 10px;
+}
