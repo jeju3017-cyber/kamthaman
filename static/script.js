@@ -257,8 +257,9 @@ function showStats(stats, won) {
 } else {
     setTimeout(function () {
         statsModal.classList.remove("hidden");
-    }, 750);
+        }, 750);
 }
+} // إغلاق دالة showStats
 
 // إغلاق النافذة
 closeStats.addEventListener("click", function() {
