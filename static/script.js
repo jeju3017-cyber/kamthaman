@@ -348,3 +348,30 @@ acceptCookies.addEventListener("click", function () {
     localStorage.setItem("cookiesAccepted", "true");
     cookieNotice.classList.add("hidden");
 });
+// إنشاء تأثير الجزيئات
+function createParticles(type) {
+    const colors = type === "win"
+        ? ["#facc15", "#22c55e", "#f97316", "#ffffff"]
+        : ["#60a5fa", "#93c5fd", "#64748b", "#ffffff"];
+
+    for (let i = 0; i < 45; i++) {
+        const particle = document.createElement("div");
+
+        particle.className = "particle";
+
+        particle.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        const x = (Math.random() - 0.5) * 500;
+        const y = (Math.random() - 0.5) * 400;
+
+        particle.style.setProperty("--x", `${x}px`);
+        particle.style.setProperty("--y", `${y}px`);
+
+        document.body.appendChild(particle);
+
+        setTimeout(() => {
+            particle.remove();
+        }, 1100);
+    }
+}
