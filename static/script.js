@@ -178,7 +178,7 @@ localStorage.setItem(storageKey, JSON.stringify(savedAttempts));
         <div>أحسنت! إجابة صحيحة </div>
     `;
 } else if (data.finished) {
-          createParticles("lose"); 
+          
     message.innerHTML = `
         <div class="correct-price">
             ${data.correct_price} ريال
