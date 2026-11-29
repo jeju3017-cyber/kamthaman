@@ -129,6 +129,7 @@ if (data.finished) {
     const boxes = document.querySelectorAll(".attempt-box");
 
     if (data.won) {
+        createParticles("win");
         boxes[attempts - 1].classList.add("won");
     } else {
         boxes.forEach(box => box.classList.add("lost"));
@@ -177,6 +178,7 @@ localStorage.setItem(storageKey, JSON.stringify(savedAttempts));
         <div>أحسنت! إجابة صحيحة </div>
     `;
 } else if (data.finished) {
+          createParticles("lose"); 
     message.innerHTML = `
         <div class="correct-price">
             ${data.correct_price} ريال
