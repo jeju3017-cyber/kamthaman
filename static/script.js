@@ -157,9 +157,14 @@ localStorage.setItem(storageKey, JSON.stringify(savedAttempts));
         if (data.won) {
             message.textContent =
                 ` فزت! السعر الصحيح ${data.correct_price} ريال.`;
-        } else if (data.finished) {
-    message.textContent =
-        `انتهت المحاولات! السعر الصحيح ${data.correct_price} ريال. تحدٍ جديد وسعر جديد ينتظرك غدًا! `;
+       } else if (data.finished) {
+    message.innerHTML = `
+        <div class="correct-price">
+            ${data.correct_price} ريال
+        </div>
+        <div>انتهت المحاولات!</div>
+        <div>تحدٍ جديد وسعر جديد ينتظرك غدًا! </div>
+    `;
 } else {
             message.textContent =
                 `${result} | المحاولات المتبقية: ${data.remaining}`;
