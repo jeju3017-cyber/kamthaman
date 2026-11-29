@@ -55,10 +55,24 @@ if (attempts >= maxAttempts || hasWon) {
     input.disabled = true;
     button.disabled = true;
 
-    if (hasWon) {
-        message.textContent = " أحسنت! لقد فزت!";
-    } else {
-        message.textContent = "انتهت المحاولات! يمكنك العودة غدًا.";
+    const correctPrice = localStorage.getItem(
+        `${storageKey}_correct_price`
+    );
+
+    if (correctPrice !== null) {
+        message.innerHTML = `
+            <div class="correct-price">
+                ${correctPrice} ريال
+            </div>
+            <div>
+                ${hasWon ? "🎉 فزت بالتحدي!" : "انتهت المحاولات!"}
+            </div>
+            <div>
+                ${hasWon
+                    ? "أحسنت! إجابة صحيحة 🎯"
+                    : "تحدٍ جديد وسعر جديد ينتظرك غدًا! 🎯"}
+            </div>
+        `;
     }
 }
 form.addEventListener("submit", async function(event) {
@@ -180,7 +194,10 @@ localStorage.setItem(storageKey, JSON.stringify(savedAttempts));
         if (data.finished) {
     input.disabled = true;
     button.disabled = true;
-
+localStorage.setItem(
+    `${storageKey}_correct_price`,
+    data.correct_price
+);
   try {
     const statsResponse = await fetch("/stats");
 
