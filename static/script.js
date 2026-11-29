@@ -154,10 +154,15 @@ if (data.result === "higher") {
 
 localStorage.setItem(storageKey, JSON.stringify(savedAttempts));
 
-        if (data.won) {
-            message.textContent =
-                ` فزت! السعر الصحيح ${data.correct_price} ريال.`;
-       } else if (data.finished) {
+       if (data.won) {
+    message.innerHTML = `
+        <div class="correct-price">
+            ${data.correct_price} ريال
+        </div>
+        <div> فزت بالتحدي!</div>
+        <div>أحسنت! إجابة صحيحة </div>
+    `;
+} else if (data.finished) {
     message.innerHTML = `
         <div class="correct-price">
             ${data.correct_price} ريال
