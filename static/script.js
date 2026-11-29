@@ -268,23 +268,40 @@ closeStats.addEventListener("click", function() {
 const openStats = document.getElementById("open-stats");
 
 openStats.addEventListener("click", async function() {
+
+    // فتح النافذة فورًا
+    statsModal.classList.remove("hidden");
+
+    document.getElementById("stats-title").textContent =
+        "إحصائياتك";
+
+    document.getElementById("stats-message").textContent =
+        "جارٍ تحميل إحصائياتك...";
+
     try {
         const response = await fetch("/stats");
+
+        if (!response.ok) {
+            throw new Error("Failed to load stats");
+        }
+
         const stats = await response.json();
 
         showStats(stats, null);
 
         document.getElementById("stats-title").textContent =
-            " إحصائياتك";
+            "إحصائياتك";
 
         document.getElementById("stats-message").textContent =
             "هذه إحصائيات لعبك حتى الآن.";
+
     } catch (error) {
         console.error("Error loading stats:", error);
-        alert("تعذر تحميل الإحصائيات.");
+
+        document.getElementById("stats-message").textContent =
+            "تعذر تحميل الإحصائيات.";
     }
 });
-
 // الإغلاق عند الضغط خارج المربع
 statsModal.addEventListener("click", function(event) {
     if (event.target === statsModal) {
