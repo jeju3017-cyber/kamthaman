@@ -56,7 +56,7 @@ if (attempts >= maxAttempts || hasWon) {
     button.disabled = true;
 
     if (hasWon) {
-        message.textContent = "🎉 أحسنت! لقد فزت!";
+        message.textContent = " أحسنت! لقد فزت!";
     } else {
         message.textContent = "انتهت المحاولات! يمكنك العودة غدًا.";
     }
@@ -129,7 +129,7 @@ if (data.finished) {
         } else if (data.result === "lower") {
             result = "⬇️ السعر أقل من تخمينك";
         } else {
-            result = "🎉 أحسنت! خمنت السعر الصحيح!";
+            result = " أحسنت! خمنت السعر الصحيح!";
         }
 
        const attempt = document.createElement("div");
@@ -156,10 +156,10 @@ localStorage.setItem(storageKey, JSON.stringify(savedAttempts));
 
         if (data.won) {
             message.textContent =
-                `🎉 فزت! السعر الصحيح ${data.correct_price} ريال.`;
+                ` فزت! السعر الصحيح ${data.correct_price} ريال.`;
         } else if (data.finished) {
     message.textContent =
-        `انتهت المحاولات! السعر الصحيح ${data.correct_price} ريال. تحدٍ جديد وسعر جديد ينتظرك غدًا! 🎯`;
+        `انتهت المحاولات! السعر الصحيح ${data.correct_price} ريال. تحدٍ جديد وسعر جديد ينتظرك غدًا! `;
 } else {
             message.textContent =
                 `${result} | المحاولات المتبقية: ${data.remaining}`;
@@ -218,14 +218,16 @@ function showStats(stats, won) {
         stats.best_streak;
 
     document.getElementById("stats-title").textContent =
-        won ? "🎉 أحسنت! فزت بالتحدي" : "انتهى تحدي اليوم";
+        won ? " أحسنت! فزت بالتحدي" : "انتهى تحدي اليوم";
 
     document.getElementById("stats-message").textContent =
     won
         ? "نتيجة رائعة! استمر في التحدي."
-        : "حظ أوفر! تحدٍ جديد وسعر جديد ينتظرك غدًا. نراك بكرة! 🎯";
+        : "حظ أوفر! تحدٍ جديد وسعر جديد ينتظرك غدًا. نراك بكرة! ";
 
+    setTimeout(function () {
     statsModal.classList.remove("hidden");
+}, 1500);
 }
 
 // إغلاق النافذة
@@ -242,7 +244,7 @@ openStats.addEventListener("click", async function() {
         showStats(stats, null);
 
         document.getElementById("stats-title").textContent =
-            "📊 إحصائياتك";
+            " إحصائياتك";
 
         document.getElementById("stats-message").textContent =
             "هذه إحصائيات لعبك حتى الآن.";
