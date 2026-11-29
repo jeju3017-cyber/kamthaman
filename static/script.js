@@ -65,7 +65,7 @@ if (attempts >= maxAttempts || hasWon) {
                 ${correctPrice} ريال
             </div>
             <div>
-                ${hasWon ? "🎉 فزت بالتحدي!" : "انتهت المحاولات!"}
+                ${hasWon ? " فزت بالتحدي!" : "انتهت المحاولات!"}
             </div>
             <div>
                 ${hasWon
@@ -252,9 +252,12 @@ function showStats(stats, won) {
         ? "نتيجة رائعة! استمر في التحدي."
         : "حظ أوفر! تحدٍ جديد وسعر جديد ينتظرك غدًا. نراك بكرة! ";
 
-    setTimeout(function () {
+   if (won === null) {
     statsModal.classList.remove("hidden");
-}, 1500);
+} else {
+    setTimeout(function () {
+        statsModal.classList.remove("hidden");
+    }, 750);
 }
 
 // إغلاق النافذة
